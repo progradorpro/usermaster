@@ -9,6 +9,7 @@ import 'domain/repositories/home_repository.dart';
 import 'domain/usecases/auth_usecases.dart';
 import 'domain/usecases/get_recent_items.dart';
 import 'presentation/blocs/auth/auth_bloc.dart';
+import 'presentation/blocs/home/home_cubit.dart';
 
 /// Localizador de servicios (inyección de dependencias con get_it).
 final sl = GetIt.instance;
@@ -31,4 +32,5 @@ Future<void> initDependencies() async {
 
   // BLoCs
   sl.registerLazySingleton(() => AuthBloc(sl(), sl(), sl(), sl()));
+  sl.registerFactory(() => HomeCubit(sl()));
 }
