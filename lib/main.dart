@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(
-    const MaterialApp(
-      home: Scaffold(body: Center(child: Text('UserMaster'))),
-    ),
-  );
+import 'app.dart';
+import 'injection_container.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initDependencies();
+  runApp(const UserMasterApp());
 }
