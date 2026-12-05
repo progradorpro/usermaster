@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_routes.dart';
+import '../pages/login_page.dart';
 import '../pages/splash_page.dart';
 
 /// Configuración de la navegación por rutas con nombre.
@@ -8,7 +9,8 @@ abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     final Widget page = switch (settings.name) {
       AppRoutes.splash => const SplashPage(),
-      _ => const SplashPage(),
+      AppRoutes.login => const LoginPage(),
+      _ => const LoginPage(),
     };
     return MaterialPageRoute(builder: (_) => page, settings: settings);
   }
